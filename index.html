@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UW Scinage TV - Needles Hall</title>
+
+  <script>
+    // === Heartbeat Logic ===
+    const screenName = "Student Lounge"; // 屏幕名
+    const heartbeatURL = "https://script.google.com/macros/s/AKfycbxH_n4hUrkimWOlYU81gNXWwlE9ZbXoj_Ip1_Es-m66RLl4MfGe2lJvbee-vOu0ecsJ/exec"; // 我的Script URL
+
+    function sendHeartbeat() {
+      fetch(heartbeatURL, {
+        method: "POST",
+        body: JSON.stringify({ screenName }),
+        headers: { "Content-Type": "application/json" }
+      }).catch(err => console.error("Heartbeat failed:", err));
+    }
+
+    setInterval(sendHeartbeat, 30000);
+    sendHeartbeat();
+  </script>
+
+  <style>
+    html, body, iframe {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- Embed the Scinage page -->
+  <iframe 
+    src="https://scinage.uwaterloo.ca/screens/view/94/?preview=true" 
+    frameborder="0">
+  </iframe>
+</body>
+</html>
